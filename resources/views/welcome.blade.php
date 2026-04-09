@@ -6,23 +6,23 @@
     <meta name="theme-color" content="#2f3442">
     <meta
         name="description"
-        content="Vectalia Nador helps riders find subscriptions, appointments, schedules, and support in one clear transport experience."
+        content="Nador Bus Online helps riders find tickets, recharge, appointments, schedules, and support in one clear transport experience."
     >
-    <title>Vectalia Nador</title>
+    <title>Nador Bus Online</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 @php
     $navLinks = [
-        ['label' => 'Home', 'href' => '#top'],
-        ['label' => 'Services', 'href' => '#services'],
-        ['label' => 'Subscriptions', 'href' => '#subscriptions'],
-        ['label' => 'Appointments', 'href' => '#appointments'],
-        ['label' => 'About', 'href' => '#about'],
-        ['label' => 'Contact', 'href' => '#contact'],
+        ['label' => 'Home', 'href' => route('home')],
+        ['label' => 'Services', 'href' => route('services')],
+        ['label' => 'Subscriptions', 'href' => route('subscriptions')],
+        ['label' => 'Appointments', 'href' => route('appointments')],
+        ['label' => 'About', 'href' => route('about')],
+        ['label' => 'Contact', 'href' => route('contact')],
     ];
 
     $heroFilters = [
-        ['label' => 'Service', 'value' => 'Vectalia Nador'],
+        ['label' => 'Service', 'value' => 'Nador Bus Online'],
         ['label' => 'Network', 'value' => '11 communes'],
         ['label' => 'Lines', 'value' => '22 lines'],
         ['label' => 'Fleet', 'value' => '150 buses'],
@@ -65,7 +65,7 @@
         [
             'icon' => 'discount',
             'title' => '11 communes served',
-            'text' => 'Vectalia Nador serves 11 municipalities in the Grand Nador area.',
+            'text' => 'Nador Bus Online serves riders across the Grand Nador area.',
         ],
         [
             'icon' => 'shield',
@@ -92,6 +92,7 @@
             'save' => '>',
             'title' => 'Book a subscription appointment',
             'text' => 'Submit your request online before visiting the office.',
+            'href' => route('appointments'),
             'meta' => [
                 ['label' => 'Eligible', 'value' => 'School and university'],
                 ['label' => 'Age', 'value' => 'Under 25'],
@@ -105,6 +106,7 @@
             'save' => '>',
             'title' => 'Verify an appointment',
             'text' => 'Confirm the request, then download the required PDFs.',
+            'href' => route('appointments'),
             'meta' => [
                 ['label' => 'Docs', 'value' => 'CIN, CNE, MASSAR'],
                 ['label' => 'Delay', 'value' => 'After 24h'],
@@ -118,6 +120,7 @@
             'save' => '>',
             'title' => 'School and university subscriptions',
             'text' => 'Reduced-fare options for student riders in Nador.',
+            'href' => route('subscriptions'),
             'meta' => [
                 ['label' => 'Type', 'value' => 'Reduced fare'],
                 ['label' => 'Channel', 'value' => 'Online request'],
@@ -131,8 +134,9 @@
             'save' => '>',
             'title' => 'Contact and complaints',
             'text' => 'Use the portal for requests, suggestions, and claims.',
+            'href' => route('contact'),
             'meta' => [
-                ['label' => 'Email', 'value' => 'abonnements.nador@vectalia.ma'],
+                ['label' => 'Email', 'value' => 'support@nadorbusonline.ma'],
                 ['label' => 'Phone', 'value' => '0536335389'],
                 ['label' => 'Address', 'value' => 'RN16, Bloc 12'],
             ],
@@ -148,7 +152,7 @@
             'title' => 'Deposit your request online.',
             'text' => 'Fill the form, wait for approval, then verify and download the PDFs after 24h.',
             'cta' => 'Open guide',
-            'href' => '#appointments',
+            'href' => route('appointments'),
         ],
         [
             'tone' => 'rose',
@@ -156,7 +160,7 @@
             'title' => 'Questions, proposals, or claims?',
             'text' => 'The Nador portal accepts information requests, suggestions, and complaints through contact.',
             'cta' => 'Go to contact',
-            'href' => '#contact',
+            'href' => route('contact'),
         ],
     ];
 
@@ -175,7 +179,7 @@
         ],
         [
             'question' => 'How do I contact support?',
-            'answer' => 'Email abonnements.nador@vectalia.ma or call 0536335389.',
+            'answer' => 'Email support@nadorbusonline.ma or call 0536335389.',
         ],
     ];
 @endphp
@@ -183,11 +187,11 @@
     <div class="page-shell">
         <header class="site-header">
             <div class="site-header__bar">
-                <a class="brand" href="#top" aria-label="Vectalia Nador home">
-                    <span class="brand__mark" aria-hidden="true">VN</span>
+                <a class="brand" href="#top" aria-label="Nador Bus Online home">
+                    <span class="brand__mark" aria-hidden="true">NBO</span>
                     <span class="brand__copy">
-                        <strong>Vectalia Nador</strong>
-                        <small>Grand Nador mobility portal</small>
+                        <strong>Nador Bus Online</strong>
+                        <small>Grand Nador transport portal</small>
                     </span>
                 </a>
 
@@ -202,8 +206,8 @@
                         <span class="header-phone__dot" aria-hidden="true"></span>
                         <span>0536335389</span>
                     </a>
-                    <a class="button button--ghost" href="#faq">Guide</a>
-                    <a class="button button--primary" href="#appointments">Appointments</a>
+                    <a class="button button--ghost" href="{{ route('faq') }}">Guide</a>
+                    <a class="button button--primary" href="{{ route('appointments') }}">Appointments</a>
                 </div>
             </div>
         </header>
@@ -218,7 +222,7 @@
                         <div class="hero__scrim" aria-hidden="true"></div>
 
                         <div class="hero__copy">
-                            <p class="hero__eyebrow">Vectalia Nador</p>
+                            <p class="hero__eyebrow">Nador Bus Online</p>
                             <h1 class="hero__title">Mobility for 11 communes of Grand Nador.</h1>
                             <p class="hero__subtitle">
                                 11 communes, 22 lines, 150 buses, and one portal for subscriptions, appointments, and support.
@@ -238,7 +242,7 @@
                                         <strong>{{ $filter['value'] }}</strong>
                                     </div>
                                 @endforeach
-                                <button class="search-button" type="button">Open portal</button>
+                                <a class="search-button" href="{{ route('appointments') }}">Open portal</a>
                             </div>
                         </div>
                     </div>
@@ -352,7 +356,7 @@
 
                                 <div class="route-card__footer">
                                     <strong>{{ $card['badge'] }}</strong>
-                                    <a href="#contact">View details</a>
+                                    <a href="{{ $card['href'] }}">View details</a>
                                 </div>
                             </div>
                         </article>
@@ -374,7 +378,7 @@
                             <span>{{ $promo['text'] }}</span>
                         </div>
 
-                        <a class="button {{ $loop->first ? 'button--primary' : 'button--ghost' }}" href="{{ $promo['href'] }}">
+                <a class="button {{ $loop->first ? 'button--primary' : 'button--ghost' }}" href="{{ $promo['href'] }}">
                             {{ $promo['cta'] }}
                         </a>
                     </article>
@@ -403,11 +407,11 @@
         <footer class="site-footer" id="contact">
             <div class="site-footer__inner">
                 <div class="site-footer__brand">
-                    <a class="brand brand--footer" href="#top" aria-label="Vectalia Nador home">
-                        <span class="brand__mark" aria-hidden="true">VN</span>
+                    <a class="brand brand--footer" href="#top" aria-label="Nador Bus Online home">
+                        <span class="brand__mark" aria-hidden="true">NBO</span>
                         <span class="brand__copy">
-                            <strong>Vectalia Nador</strong>
-                            <small>Grand Nador mobility portal</small>
+                            <strong>Nador Bus Online</strong>
+                            <small>Grand Nador transport portal</small>
                         </span>
                     </a>
                     <p>
@@ -428,7 +432,7 @@
                 <div class="site-footer__group">
                     <p class="footer-label">Contact</p>
                     <div class="footer-links">
-                        <a href="mailto:abonnements.nador@vectalia.ma">abonnements.nador@vectalia.ma</a>
+                        <a href="mailto:support@nadorbusonline.ma">support@nadorbusonline.ma</a>
                         <a href="tel:0536335389">0536335389</a>
                         <span>RN16, SECTEUR NADOR, Bloc 12, Route Assahili</span>
                     </div>

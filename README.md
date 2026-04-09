@@ -1,25 +1,35 @@
 # Nador Bus Online
 
-Nador Bus Online is a Laravel web application for urban transport in Nador.  
-The current landing page is populated with official Vectalia Nador portal data: 11 communes, 22 lines, student and university subscriptions, online appointments, support contact details, and a FAQ block.
+Nador Bus Online is a Laravel web portal for urban transport in Nador.  
+The current implementation focuses on the public-facing information experience: landing page, services, subscriptions, appointments, contact, about, and FAQ.
 
 ## Overview
 
-The current implementation includes:
+The current app includes:
 
-- A polished transport landing page based on the shared Figma structure
-- A hero section backed by the local `public/video.mp4` asset
-- Official Vectalia Nador service, subscription, appointment, and FAQ sections
-- A Laravel 13 backend foundation ready for further modules
+- A polished landing page based on the shared Figma structure
+- A video-backed hero section using the local `public/video.mp4` asset
+- Dedicated portal pages for services, subscriptions, appointments, contact, about, and FAQ
+- Shared portal data in `config/vectalia.php`
+- A Laravel 13 backend foundation ready for future modules
+
+## Current Routes
+
+- `/` - Landing page
+- `/services` - Service categories and network scope
+- `/subscriptions` - School and university subscription guidance
+- `/appointments` - Appointment flow and verification steps
+- `/about` - Official figures and service standards
+- `/contact` - Contact details and office information
+- `/faq` - Common questions and answers
 
 ## Features
 
-- User authentication foundation
-- Online ticket purchase flow
-- Bus card recharge flow
-- Routes and schedules presentation
-- Complaints and support entry points
 - Responsive landing page
+- Shared layout for portal pages
+- Official Nador transport data surfaced in clean cards
+- Contact, appointment, and subscription guidance
+- Maintained Blade structure with reusable config-driven content
 
 ## Tech Stack
 
@@ -31,16 +41,19 @@ The current implementation includes:
 ## Project Structure
 
 - `app/` Application logic and providers
+- `config/vectalia.php` Shared portal data and contact details
 - `database/` Migrations, factories, seeders
-- `public/` Public entry point and intro video asset
-- `resources/views/` Landing page and UI templates
+- `public/` Public entry point and video asset
+- `resources/views/` Landing page, layouts, and portal pages
 - `routes/` HTTP routes
 
-## Intro Flow
+## Portal Flow
 
-The welcome page plays the intro clip from `1:47` to `1:52`, then transitions into a compact header layout so the video does not behave like an intrusive banner while scrolling.
+The home page acts as the entry point. The navigation then routes visitors to the detailed portal pages for services, subscriptions, appointments, contact, about, and FAQ.
 
-## Use Case Diagram
+## Roadmap
+
+The project can be extended into a full transport platform later. Planned modules may include ticketing, card recharge, route tracking, and user accounts.
 
 ```mermaid
 flowchart LR
@@ -57,8 +70,6 @@ flowchart LR
     Admin --> J[Manage complaints]
     Admin --> K[Manage promotions]
 ```
-
-## Class Diagram
 
 ```mermaid
 classDiagram
@@ -133,6 +144,6 @@ php artisan serve
 
 ## Notes
 
-- The project is designed to be extended into a full transport platform.
 - The hero video asset is stored in `public/video.mp4`.
+- The current project is a portal and presentation layer first; the roadmap diagrams describe future transport modules.
 - Temporary analysis screenshots are ignored by Git.
