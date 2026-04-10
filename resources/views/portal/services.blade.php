@@ -1,14 +1,14 @@
 @extends('layouts.portal')
 
-@section('title', 'Services - Nador Bus Online')
-@section('description', 'Explore the service categories, network scope, and transport standards of Nador Bus Online.')
+@section('title', 'Lines - Nador Bus Online')
+@section('description', 'Explore the lines, schedules, stops, and digital transport services of Nador Bus Online.')
 
 @section('content')
     <section class="section section-panel">
         <div class="section-heading section-heading--center">
-            <p>Services</p>
-            <h2>Everything the portal covers</h2>
-            <span>Services are grouped around the actions riders use most often in Nador.</span>
+            <p>Lines</p>
+            <h2>Everything riders need to move</h2>
+            <span>Each service card below maps to a real transport task used in Nador Bus Online.</span>
         </div>
 
         <div class="style-grid">
@@ -22,6 +22,25 @@
                 </article>
             @endforeach
         </div>
+    </section>
+
+    <section class="section bus-spotlight">
+        <div class="bus-spotlight__copy section-heading section-heading--left">
+            <p>Fleet visual</p>
+            <h2>A single clean bus image</h2>
+            <span>
+                Kept intentionally simple so the page feels premium and the transport
+                service stays the focus.
+            </span>
+        </div>
+
+        <figure class="bus-spotlight__media">
+            <img
+                src="{{ asset('images/hero/bus-road.jpg') }}"
+                alt="Bus driving on the road"
+            >
+            <figcaption>Reference image for the Lines section</figcaption>
+        </figure>
     </section>
 
     <section class="section info-slab">

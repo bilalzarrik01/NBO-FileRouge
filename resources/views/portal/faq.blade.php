@@ -1,14 +1,14 @@
 @extends('layouts.portal')
 
 @section('title', 'FAQ - Nador Bus Online')
-@section('description', 'Read the most common questions about subscriptions, appointments, office location, and support.')
+@section('description', 'Read the most common questions about tickets, recharge, office location, and support.')
 
 @section('content')
     <section class="section section-panel">
         <div class="section-heading section-heading--center">
             <p>FAQ</p>
             <h2>Questions we get most often</h2>
-            <span>Quick answers help riders move faster through the portal and the office process.</span>
+            <span>Quick answers help riders move faster through ticketing, recharge, and support steps.</span>
         </div>
 
         <div class="features-grid">
@@ -25,18 +25,18 @@
     <section class="section promo-grid">
         <article class="promo-card promo-card--blue">
             <div>
-                <p>Need a subscription</p>
-                <h3>Check the subscriptions page first.</h3>
-                <span>It explains the school and university passes, plus the required documents.</span>
+                <p>Need tickets</p>
+                <h3>Check the tickets page first.</h3>
+                <span>It explains digital ticket types, QR codes, and the purchase flow.</span>
             </div>
-            <a class="button button--primary" href="{{ route('subscriptions') }}">Open subscriptions</a>
+            <a class="button button--primary" href="{{ route('subscriptions') }}">Open tickets</a>
         </article>
 
         <article class="promo-card promo-card--rose">
             <div>
-                <p>Need the office</p>
+                <p>Need support</p>
                 <h3>Go to contact for the official address.</h3>
-                <span>Use the support details if you need help before heading to the office.</span>
+                <span>Use the support details if you need help with a claim or request.</span>
             </div>
             <a class="button button--ghost" href="{{ route('contact') }}">Go to contact</a>
         </article>

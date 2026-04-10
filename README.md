@@ -1,7 +1,7 @@
 # Nador Bus Online
 
 Nador Bus Online is a Laravel web portal for urban transport in Nador.  
-The current implementation focuses on the public-facing information experience: landing page, services, subscriptions, appointments, contact, about, and FAQ.
+The current implementation focuses on the public-facing information experience: landing page, lines, tickets, recharge, support, about, and FAQ.
 
 ## Overview
 
@@ -9,18 +9,18 @@ The current app includes:
 
 - A polished landing page based on the shared Figma structure
 - A video-backed hero section using the local `public/video.mp4` asset
-- Dedicated portal pages for services, subscriptions, appointments, contact, about, and FAQ
+- Dedicated portal pages for lines, tickets, recharge, support, about, and FAQ
 - Shared portal data in `config/vectalia.php`
 - A Laravel 13 backend foundation ready for future modules
 
 ## Current Routes
 
 - `/` - Landing page
-- `/services` - Service categories and network scope
-- `/subscriptions` - School and university subscription guidance
-- `/appointments` - Appointment flow and verification steps
+- `/services` - Lines, schedules, and network scope
+- `/subscriptions` - Digital tickets and QR purchase flow
+- `/appointments` - Card recharge and history
 - `/about` - Official figures and service standards
-- `/contact` - Contact details and office information
+- `/contact` - Support channels, complaints, and office information
 - `/faq` - Common questions and answers
 
 ## Features
@@ -28,7 +28,7 @@ The current app includes:
 - Responsive landing page
 - Shared layout for portal pages
 - Official Nador transport data surfaced in clean cards
-- Contact, appointment, and subscription guidance
+- Contact, ticketing, recharge, and support guidance
 - Maintained Blade structure with reusable config-driven content
 
 ## Tech Stack
@@ -49,11 +49,11 @@ The current app includes:
 
 ## Portal Flow
 
-The home page acts as the entry point. The navigation then routes visitors to the detailed portal pages for services, subscriptions, appointments, contact, about, and FAQ.
+The home page acts as the entry point. The navigation then routes visitors to the detailed portal pages for lines, tickets, recharge, support, about, and FAQ.
 
 ## Roadmap
 
-The project can be extended into a full transport platform later. Planned modules may include ticketing, card recharge, route tracking, and user accounts.
+The project can be extended into a full transport platform later. Planned modules may include user accounts, live route tracking, promotions, and mobile payments.
 
 ```mermaid
 flowchart LR

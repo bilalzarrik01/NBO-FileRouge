@@ -16,7 +16,9 @@
         <header class="site-header">
             <div class="site-header__bar">
                 <a class="brand" href="{{ route('home') }}" aria-label="{{ $portal['brand']['name'] }} home">
-                    <span class="brand__mark" aria-hidden="true">NBO</span>
+                    <span class="brand__logo-wrap" aria-hidden="true">
+                        <img class="brand__logo" src="{{ asset('images/logo/logo.png') }}" alt="">
+                    </span>
                     <span class="brand__copy">
                         <strong>{{ $portal['brand']['name'] }}</strong>
                         <small>{{ $portal['brand']['tagline'] }}</small>
@@ -41,7 +43,7 @@
                         <span>{{ $portal['contact']['phone_display'] }}</span>
                     </a>
                     <a class="button button--ghost" href="{{ route('faq') }}">FAQ</a>
-                    <a class="button button--primary" href="{{ route('appointments') }}">Appointments</a>
+                    <a class="button button--primary" href="{{ route('appointments') }}">Recharge</a>
                 </div>
             </div>
         </header>
@@ -54,7 +56,9 @@
             <div class="site-footer__inner">
                 <div class="site-footer__brand">
                     <a class="brand brand--footer" href="{{ route('home') }}" aria-label="{{ $portal['brand']['name'] }} home">
-                        <span class="brand__mark" aria-hidden="true">NBO</span>
+                        <span class="brand__logo-wrap" aria-hidden="true">
+                            <img class="brand__logo" src="{{ asset('images/logo/logo.png') }}" alt="">
+                        </span>
                         <span class="brand__copy">
                             <strong>{{ $portal['brand']['name'] }}</strong>
                             <small>{{ $portal['brand']['tagline'] }}</small>

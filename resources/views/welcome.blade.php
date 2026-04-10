@@ -182,13 +182,16 @@
             'answer' => 'Email support@nadorbusonline.ma or call 0536335389.',
         ],
     ];
+
 @endphp
 <body class="landing-page">
     <div class="page-shell">
         <header class="site-header">
             <div class="site-header__bar">
                 <a class="brand" href="#top" aria-label="Nador Bus Online home">
-                    <span class="brand__mark" aria-hidden="true">NBO</span>
+                    <span class="brand__logo-wrap" aria-hidden="true">
+                        <img class="brand__logo" src="{{ asset('images/logo/logo.png') }}" alt="">
+                    </span>
                     <span class="brand__copy">
                         <strong>Nador Bus Online</strong>
                         <small>Grand Nador transport portal</small>
@@ -408,7 +411,9 @@
             <div class="site-footer__inner">
                 <div class="site-footer__brand">
                     <a class="brand brand--footer" href="#top" aria-label="Nador Bus Online home">
-                        <span class="brand__mark" aria-hidden="true">NBO</span>
+                        <span class="brand__logo-wrap" aria-hidden="true">
+                            <img class="brand__logo" src="{{ asset('images/logo/logo.png') }}" alt="">
+                        </span>
                         <span class="brand__copy">
                             <strong>Nador Bus Online</strong>
                             <small>Grand Nador transport portal</small>

@@ -153,6 +153,25 @@ button {
     flex: none;
 }
 
+.brand__logo-wrap {
+    width: 3rem;
+    height: 3rem;
+    display: grid;
+    place-items: center;
+    border-radius: 1rem;
+    border: 1px solid #dbe1eb;
+    background: linear-gradient(180deg, #fbfcff, #eef3fb);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+    flex: none;
+    overflow: hidden;
+}
+
+.brand__logo {
+    width: 78%;
+    height: 78%;
+    object-fit: contain;
+}
+
 .brand__copy {
     display: grid;
     gap: 0.14rem;
@@ -170,6 +189,11 @@ button {
 }
 
 .brand--footer .brand__mark {
+    width: 2.8rem;
+    height: 2.8rem;
+}
+
+.brand--footer .brand__logo-wrap {
     width: 2.8rem;
     height: 2.8rem;
 }
@@ -569,6 +593,52 @@ button {
     max-width: 10ch;
 }
 
+.bus-spotlight {
+    display: grid;
+    grid-template-columns: minmax(250px, 0.95fr) minmax(0, 1.05fr);
+    gap: 1.6rem;
+    align-items: center;
+    margin-top: 1.1rem;
+    padding: 1.35rem;
+    border: 1px solid rgba(18, 25, 42, 0.08);
+    border-radius: var(--radius-xl);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(247, 249, 253, 0.98));
+    box-shadow: var(--shadow);
+}
+
+.bus-spotlight__copy {
+    max-width: 22rem;
+}
+
+.bus-spotlight__copy h2 {
+    max-width: 12ch;
+}
+
+.bus-spotlight__media {
+    margin: 0;
+    overflow: hidden;
+    border-radius: calc(var(--radius-xl) - 6px);
+    border: 1px solid rgba(18, 25, 42, 0.08);
+    background: #0e1524;
+    box-shadow: 0 22px 50px rgba(17, 23, 37, 0.14);
+}
+
+.bus-spotlight__media img {
+    width: 100%;
+    height: min(360px, 32vw);
+    min-height: 260px;
+    object-fit: cover;
+}
+
+.bus-spotlight__media figcaption {
+    padding: 0.95rem 1.1rem 1rem;
+    color: rgba(235, 240, 249, 0.82);
+    font-size: 0.86rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, rgba(9, 14, 25, 0.05), rgba(9, 14, 25, 0.68));
+}
+
 .features-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -663,6 +733,15 @@ button {
     position: relative;
     min-height: 184px;
     background: linear-gradient(135deg, var(--tone-a), var(--tone-b));
+}
+
+.route-card__image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: saturate(0.92) contrast(1.04);
 }
 
 .route-card__media::before {
@@ -839,6 +918,90 @@ button {
     gap: 1rem;
 }
 
+.support-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+    gap: 1rem;
+    align-items: start;
+}
+
+.support-panel {
+    display: grid;
+    gap: 1.2rem;
+    padding: 1.8rem;
+    border: 1px solid #e6ebf3;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: var(--shadow);
+}
+
+.support-panel--accent {
+    background: linear-gradient(180deg, #f6f8ff, #ffffff);
+}
+
+.support-form {
+    display: grid;
+    gap: 1rem;
+}
+
+.field-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+}
+
+.field {
+    display: grid;
+    gap: 0.45rem;
+}
+
+.field span {
+    color: var(--blue);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    padding: 0.92rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+    color: var(--ink);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.field textarea {
+    resize: vertical;
+    min-height: 160px;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+
+.mini-notes {
+    display: grid;
+    gap: 0.55rem;
+    padding-top: 0.1rem;
+    color: var(--muted);
+}
+
+.mini-notes p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.features-grid--single {
+    gap: 1rem;
+}
+
 .promo-card {
     display: flex;
     align-items: flex-end;
@@ -964,12 +1127,28 @@ button {
         max-width: 100%;
     }
 
+    .bus-spotlight {
+        grid-template-columns: 1fr;
+    }
+
+    .bus-spotlight__copy {
+        max-width: 100%;
+    }
+
+    .bus-spotlight__copy h2 {
+        max-width: none;
+    }
+
     .features-grid {
         max-width: 60rem;
     }
 
     .cards-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .support-layout {
+        grid-template-columns: 1fr;
     }
 
     .site-footer__inner {
@@ -1024,9 +1203,14 @@ button {
     }
 
     .style-grid,
+    .bus-spotlight,
     .cards-grid,
     .promo-grid,
     .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .field-grid {
         grid-template-columns: 1fr;
     }
 

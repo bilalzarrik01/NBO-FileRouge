@@ -1,14 +1,14 @@
 @extends('layouts.portal')
 
-@section('title', 'Appointments - Nador Bus Online')
-@section('description', 'Understand the appointment flow, verification steps, and the required documents for Nador Bus Online.')
+@section('title', 'Recharge - Nador Bus Online')
+@section('description', 'Recharge your transport card online, check the balance, and keep the recharge history in one place.')
 
 @section('content')
     <section class="section section-panel">
         <div class="section-heading section-heading--center">
-            <p>Appointments</p>
-            <h2>How the request flow works</h2>
-            <span>Appointments are used to organize the visit before verification and document pickup.</span>
+            <p>Recharge</p>
+            <h2>Top up the transport card online</h2>
+            <span>Check the current balance, complete the recharge, and keep the proof available for later.</span>
         </div>
 
         <div class="cards-grid">
@@ -37,7 +37,7 @@
 
                         <div class="route-card__footer">
                             <strong>{{ $card['badge'] }}</strong>
-                            <a href="{{ route('contact') }}">View details</a>
+                            <a href="{{ route('contact') }}">Need help?</a>
                         </div>
                     </div>
                 </article>
@@ -47,39 +47,52 @@
 
     <section class="section info-slab">
         <div class="info-slab__intro section-heading section-heading--left">
-            <p>Preparation</p>
-            <h2>What the office expects</h2>
-            <span>Arrive with the right files, then follow the verification flow to avoid delays.</span>
+            <p>Recharge flow</p>
+            <h2>How top-up works</h2>
+            <span>The recharge sequence is short, clear, and designed to reduce office visits.</span>
         </div>
 
         <div class="features-grid">
-            @foreach ($portal['subscription_cards'] as $card)
-                <article class="feature-card">
-                    <div class="feature-card__icon" aria-hidden="true">{{ $card['save'] }}</div>
-                    <h3>{{ $card['title'] }}</h3>
-                    <p>{{ $card['text'] }}</p>
-                </article>
-            @endforeach
+            <article class="feature-card">
+                <div class="feature-card__icon" aria-hidden="true">01</div>
+                <h3>Check the balance</h3>
+                <p>Confirm the card balance before starting the recharge.</p>
+            </article>
+            <article class="feature-card">
+                <div class="feature-card__icon" aria-hidden="true">02</div>
+                <h3>Choose the amount</h3>
+                <p>Select the recharge value that matches your transport needs.</p>
+            </article>
+            <article class="feature-card">
+                <div class="feature-card__icon" aria-hidden="true">03</div>
+                <h3>Pay securely</h3>
+                <p>Use the online payment step to validate the recharge request.</p>
+            </article>
+            <article class="feature-card">
+                <div class="feature-card__icon" aria-hidden="true">04</div>
+                <h3>Keep the history</h3>
+                <p>Review previous recharges when you need proof or a quick check.</p>
+            </article>
         </div>
     </section>
 
     <section class="section promo-grid">
         <article class="promo-card promo-card--blue">
             <div>
-                <p>Support</p>
-                <h3>Need the office address?</h3>
-                <span>Check the contact page for the official Nador location and support channels.</span>
+                <p>Tickets</p>
+                <h3>Need a digital ticket too?</h3>
+                <span>Open the ticket page for QR-based ticket purchase and purchase history.</span>
             </div>
-            <a class="button button--primary" href="{{ route('contact') }}">Open contact</a>
+            <a class="button button--primary" href="{{ route('subscriptions') }}">Open tickets</a>
         </article>
 
         <article class="promo-card promo-card--rose">
             <div>
-                <p>Guide</p>
-                <h3>Still unsure about the process?</h3>
-                <span>The FAQ page gives quick answers to the most common questions.</span>
+                <p>Support</p>
+                <h3>Need to contact the office?</h3>
+                <span>The support page gives the official office address, phone, and email.</span>
             </div>
-            <a class="button button--ghost" href="{{ route('faq') }}">Read FAQ</a>
+            <a class="button button--ghost" href="{{ route('contact') }}">Go to support</a>
         </article>
     </section>
 @endsection
