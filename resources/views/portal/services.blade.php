@@ -15,7 +15,11 @@
             @foreach ($portal['services'] as $service)
                 <article class="style-card" style="--accent: {{ $service['accent'] }};">
                     <div class="style-card__vehicle" aria-hidden="true">
-                        <span></span>
+                        <img
+                            class="style-card__image"
+                            src="{{ asset($service['image']) }}"
+                            alt="{{ $service['alt'] }}"
+                        >
                     </div>
                     <strong>{{ $service['name'] }}</strong>
                     <span>{{ $service['note'] }}</span>
@@ -27,7 +31,7 @@
     <section class="section bus-spotlight">
         <div class="bus-spotlight__copy section-heading section-heading--left">
             <p>Fleet visual</p>
-            <h2>A single clean bus image</h2>
+            <h2>A clean bus image for the network</h2>
             <span>
                 Kept intentionally simple so the page feels premium and the transport
                 service stays the focus.

@@ -33,31 +33,43 @@
             'name' => 'School',
             'note' => 'Reduced fare for enrolled students',
             'accent' => '#2840a0',
+            'image' => asset('images/services/school-bus.jpg'),
+            'alt' => 'School bus on the road',
         ],
         [
             'name' => 'University',
             'note' => 'Monthly pass for campus riders',
             'accent' => '#15806e',
+            'image' => asset('images/services/university-students.jpg'),
+            'alt' => 'University students on campus',
         ],
         [
             'name' => 'Appointments',
             'note' => 'Book your visit before heading in',
             'accent' => '#6a4dff',
+            'image' => asset('images/services/appointment-phone.jpg'),
+            'alt' => 'Appointment on a smartphone screen',
         ],
         [
             'name' => 'Verification',
             'note' => 'Confirm and download the PDFs',
             'accent' => '#d94b39',
+            'image' => asset('images/services/verification-qr.jpg'),
+            'alt' => 'QR ticket displayed on a phone',
         ],
         [
             'name' => 'Contact',
             'note' => 'Requests, suggestions, and claims',
             'accent' => '#0f89d0',
+            'image' => asset('images/services/contact-support.jpg'),
+            'alt' => 'Customer support agent on headset',
         ],
         [
             'name' => 'FAQ',
             'note' => 'Portal guide and help topics',
             'accent' => '#bf7f17',
+            'image' => asset('images/services/faq-desk.jpg'),
+            'alt' => 'Help desk and office workspace',
         ],
     ];
 
@@ -93,6 +105,8 @@
             'title' => 'Book a subscription appointment',
             'text' => 'Submit your request online before visiting the office.',
             'href' => route('appointments'),
+            'image' => asset('images/hero/bus-road.jpg'),
+            'imageAlt' => 'Bus on the road for the Nador transport network',
             'meta' => [
                 ['label' => 'Eligible', 'value' => 'School and university'],
                 ['label' => 'Age', 'value' => 'Under 25'],
@@ -107,6 +121,8 @@
             'title' => 'Verify an appointment',
             'text' => 'Confirm the request, then download the required PDFs.',
             'href' => route('appointments'),
+            'image' => asset('images/recharge/pay.jpg'),
+            'imageAlt' => 'Contactless payment confirmation',
             'meta' => [
                 ['label' => 'Docs', 'value' => 'CIN, CNE, MASSAR'],
                 ['label' => 'Delay', 'value' => 'After 24h'],
@@ -121,6 +137,8 @@
             'title' => 'School and university subscriptions',
             'text' => 'Reduced-fare options for student riders in Nador.',
             'href' => route('subscriptions'),
+            'image' => asset('images/tickets/student.jpg'),
+            'imageAlt' => 'Passenger inside a modern city bus',
             'meta' => [
                 ['label' => 'Type', 'value' => 'Reduced fare'],
                 ['label' => 'Channel', 'value' => 'Online request'],
@@ -135,6 +153,8 @@
             'title' => 'Contact and complaints',
             'text' => 'Use the portal for requests, suggestions, and claims.',
             'href' => route('contact'),
+            'image' => asset('images/recharge/history.jpg'),
+            'imageAlt' => 'Transport support and records inside the bus',
             'meta' => [
                 ['label' => 'Email', 'value' => 'support@nadorbusonline.ma'],
                 ['label' => 'Phone', 'value' => '0536335389'],
@@ -262,7 +282,7 @@
                     @foreach ($routeTypes as $type)
                         <article class="style-card" style="--accent: {{ $type['accent'] }};">
                             <div class="style-card__vehicle" aria-hidden="true">
-                                <span></span>
+                                <img class="style-card__image" src="{{ $type['image'] }}" alt="{{ $type['alt'] }}">
                             </div>
                             <strong>{{ $type['name'] }}</strong>
                             <span>{{ $type['note'] }}</span>
@@ -337,9 +357,13 @@
                     @foreach ($routeCards as $card)
                         <article class="route-card" style="--tone-a: {{ $card['toneA'] }}; --tone-b: {{ $card['toneB'] }};">
                             <div class="route-card__media">
+                                <img
+                                    class="route-card__image"
+                                    src="{{ $card['image'] }}"
+                                    alt="{{ $card['imageAlt'] }}"
+                                >
                                 <span class="route-card__badge">{{ $card['badge'] }}</span>
                                 <span class="route-card__save">{{ $card['save'] }}</span>
-                                <div class="route-card__bus" aria-hidden="true"><span></span></div>
                             </div>
 
                             <div class="route-card__body">

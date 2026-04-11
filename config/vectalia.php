@@ -26,12 +26,48 @@ return [
     ],
 
     'services' => [
-        ['name' => 'Line map', 'note' => 'Browse every route with its origin and destination', 'accent' => '#2840a0'],
-        ['name' => 'Schedules', 'note' => 'See estimated time windows and stop frequency', 'accent' => '#15806e'],
-        ['name' => 'Stops', 'note' => 'Consult the main and secondary stop points', 'accent' => '#6a4dff'],
-        ['name' => 'Ticketing', 'note' => 'Buy and manage digital tickets in one place', 'accent' => '#d94b39'],
-        ['name' => 'Recharge', 'note' => 'Top up transport cards online', 'accent' => '#0f89d0'],
-        ['name' => 'Support', 'note' => 'Send complaints, questions, or suggestions', 'accent' => '#bf7f17'],
+        [
+            'name' => 'Line map',
+            'note' => 'Browse every route with its origin and destination',
+            'accent' => '#2840a0',
+            'image' => 'images/services/bus-road.jpg',
+            'alt' => 'Bus driving along the main road',
+        ],
+        [
+            'name' => 'Schedules',
+            'note' => 'See estimated time windows and stop frequency',
+            'accent' => '#15806e',
+            'image' => 'images/services/road-view.jpg',
+            'alt' => 'Road view that represents departure schedules',
+        ],
+        [
+            'name' => 'Stops',
+            'note' => 'Consult the main and secondary stop points',
+            'accent' => '#6a4dff',
+            'image' => 'images/services/bus-stop.jpg',
+            'alt' => 'Bus stop signage and waiting area',
+        ],
+        [
+            'name' => 'Ticketing',
+            'note' => 'Buy and manage digital tickets in one place',
+            'accent' => '#d94b39',
+            'image' => 'images/services/ticket-machine.jpg',
+            'alt' => 'Ticket machine used for digital transport tickets',
+        ],
+        [
+            'name' => 'Recharge',
+            'note' => 'Top up transport cards online',
+            'accent' => '#0f89d0',
+            'image' => 'images/services/passengers.jpg',
+            'alt' => 'Passengers using a transit service card flow',
+        ],
+        [
+            'name' => 'Support',
+            'note' => 'Send complaints, questions, or suggestions',
+            'accent' => '#bf7f17',
+            'image' => 'images/services/contact-support.jpg',
+            'alt' => 'Customer support service desk',
+        ],
     ],
 
     'features' => [
@@ -55,7 +91,7 @@ return [
             'title' => 'Single trip ticket',
             'text' => 'One digital ticket for a single ride with a QR code.',
             'image' => 'images/tickets/single-qr.jpg',
-            'image_alt' => 'QR code on a smartphone screen',
+            'image_alt' => 'QR code displayed on a phone screen',
             'meta' => [
                 ['label' => 'Audience', 'value' => 'Occasional riders'],
                 ['label' => 'Format', 'value' => 'QR ticket'],
@@ -70,7 +106,7 @@ return [
             'title' => 'Day pass ticket',
             'text' => 'A digital pass for several rides during the same day.',
             'image' => 'images/tickets/day-pass.jpg',
-            'image_alt' => 'Contactless payment at a counter',
+            'image_alt' => 'Ticket gate or access control at a station',
             'meta' => [
                 ['label' => 'Audience', 'value' => 'Daily riders'],
                 ['label' => 'Format', 'value' => 'QR pass'],
@@ -85,7 +121,7 @@ return [
             'title' => 'Student discounted ticket',
             'text' => 'Reduced fare for students with an attached proof of enrollment.',
             'image' => 'images/tickets/student.jpg',
-            'image_alt' => 'A ticket machine and a mobile phone',
+            'image_alt' => 'Passenger seated inside a modern bus',
             'meta' => [
                 ['label' => 'Audience', 'value' => 'Students'],
                 ['label' => 'Proof', 'value' => 'School document'],
@@ -100,7 +136,7 @@ return [
             'title' => 'Purchase history',
             'text' => 'Keep past digital tickets and receipts in one place.',
             'image' => 'images/tickets/history.jpg',
-            'image_alt' => 'Interior of a modern bus',
+            'image_alt' => 'Receipt or travel record printed from a machine',
             'meta' => [
                 ['label' => 'Output', 'value' => 'Receipts'],
                 ['label' => 'Status', 'value' => 'Saved online'],
@@ -117,6 +153,8 @@ return [
             'save' => '01',
             'title' => 'Check card balance',
             'text' => 'See the current card balance before starting the recharge.',
+            'image' => 'images/recharge/balance.jpg',
+            'image_alt' => 'Mobile payment screen close-up',
             'meta' => [
                 ['label' => 'Focus', 'value' => 'Balance'],
                 ['label' => 'Docs', 'value' => 'Card number'],
@@ -130,6 +168,8 @@ return [
             'save' => '02',
             'title' => 'Choose recharge amount',
             'text' => 'Pick the amount that matches your transport usage.',
+            'image' => 'images/recharge/amount.jpg',
+            'image_alt' => 'Customer using a payment terminal',
             'meta' => [
                 ['label' => 'Channel', 'value' => 'Portal'],
                 ['label' => 'Timing', 'value' => 'Any time'],
@@ -143,6 +183,8 @@ return [
             'save' => '03',
             'title' => 'Pay securely online',
             'text' => 'Complete the payment before the recharge is applied.',
+            'image' => 'images/recharge/pay.jpg',
+            'image_alt' => 'Phone payment confirmation at a terminal',
             'meta' => [
                 ['label' => 'Delay', 'value' => 'Instant'],
                 ['label' => 'Check', 'value' => 'Payment status'],
@@ -156,6 +198,8 @@ return [
             'save' => '04',
             'title' => 'Keep recharge history',
             'text' => 'Review past recharge operations and keep the receipts.',
+            'image' => 'images/recharge/history.jpg',
+            'image_alt' => 'Printed receipt or saved payment history',
             'meta' => [
                 ['label' => 'Output', 'value' => 'Receipts'],
                 ['label' => 'Status', 'value' => 'Saved online'],

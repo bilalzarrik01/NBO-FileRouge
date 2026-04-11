@@ -15,9 +15,13 @@
             @foreach ($portal['appointment_cards'] as $card)
                 <article class="route-card" style="--tone-a: {{ $card['toneA'] }}; --tone-b: {{ $card['toneB'] }};">
                     <div class="route-card__media">
+                        <img
+                            class="route-card__image"
+                            src="{{ asset($card['image']) }}"
+                            alt="{{ $card['image_alt'] }}"
+                        >
                         <span class="route-card__badge">{{ $card['badge'] }}</span>
                         <span class="route-card__save">{{ $card['save'] }}</span>
-                        <div class="route-card__bus" aria-hidden="true"><span></span></div>
                     </div>
 
                     <div class="route-card__body">
