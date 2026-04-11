@@ -12,6 +12,7 @@ The current app includes:
 - Dedicated portal pages for lines, tickets, recharge, support, about, and FAQ
 - Shared portal data in `config/vectalia.php`
 - A Laravel 13 backend foundation ready for future modules
+- A Laravel migration schema for users, lines, stops, tickets, recharges, appointments, support requests, and promotions
 
 ## Current Routes
 
@@ -35,7 +36,7 @@ The current app includes:
 
 - Backend: Laravel 13 / PHP
 - Frontend: Blade, HTML, CSS, JavaScript
-- Database: SQLite for local development, ready for MySQL
+- Database: SQLite for local development, MySQL-ready migrations
 - Assets: Native Laravel Vite structure
 
 ## Project Structure
@@ -50,6 +51,26 @@ The current app includes:
 ## Portal Flow
 
 The home page acts as the entry point. The navigation then routes visitors to the detailed portal pages for lines, tickets, recharge, support, about, and FAQ.
+
+## Database
+
+The current database schema is documented in [docs/database.md](docs/database.md).
+
+### XAMPP Setup
+
+If you want to use XAMPP/MySQL locally:
+
+1. Start MySQL from the XAMPP control panel.
+2. Create a database named `nbo` in phpMyAdmin.
+3. Keep these `.env` values:
+   - `DB_CONNECTION=mysql`
+   - `DB_HOST=127.0.0.1`
+   - `DB_PORT=3306`
+   - `DB_DATABASE=nbo`
+   - `DB_USERNAME=root`
+   - `DB_PASSWORD=`
+4. Run `php artisan migrate`.
+5. Seed the demo transport data with `php artisan db:seed`.
 
 ## Roadmap
 
