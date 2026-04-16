@@ -15,9 +15,15 @@
             @foreach ($portal['contact_cards'] as $card)
                 <article class="route-card" style="--tone-a: {{ $card['toneA'] }}; --tone-b: {{ $card['toneB'] }};">
                     <div class="route-card__media">
+                        @if (!empty($card['image']))
+                            <img
+                                class="route-card__image"
+                                src="{{ asset($card['image']) }}"
+                                alt="{{ $card['image_alt'] }}"
+                            >
+                        @endif
                         <span class="route-card__badge">{{ $card['badge'] }}</span>
                         <span class="route-card__save">{{ $card['save'] }}</span>
-                        <div class="route-card__bus" aria-hidden="true"><span></span></div>
                     </div>
 
                     <div class="route-card__body">
@@ -56,43 +62,68 @@
             <div class="section-heading section-heading--left">
                 <p>Complaint form</p>
                 <h2>Submit a support request</h2>
-                <span>Prototype form for the NBO portal. The backend can later store requests in the database.</span>
+                <span>Send a question, suggestion, complaint, or claim and keep the reference number for follow-up.</span>
             </div>
 
-            <form class="support-form" action="{{ route('contact') }}" method="get">
+            @if (session('support_created'))
+                <div class="ticket-alert">
+                    <strong>Support request submitted</strong>
+                    <p>
+                        Reference {{ session('support_created.reference') }} was created for
+                        {{ session('support_created.subject') }}.
+                    </p>
+                </div>
+            @endif
+
+            <form class="support-form" action="{{ route('contact.store') }}" method="post">
+                @csrf
                 <div class="field-grid">
                     <label class="field">
                         <span>Name</span>
-                        <input type="text" name="name" placeholder="Your full name">
+                        <input type="text" name="name" value="{{ old('name', auth()->user()->name) }}" placeholder="Your full name" required>
+                        @error('name')
+                            <small class="field-error">{{ $message }}</small>
+                        @enderror
                     </label>
 
                     <label class="field">
                         <span>Email</span>
-                        <input type="email" name="email" placeholder="you@example.com">
+                        <input type="email" name="email" value="{{ old('email', auth()->user()->email) }}" placeholder="you@example.com" required>
+                        @error('email')
+                            <small class="field-error">{{ $message }}</small>
+                        @enderror
                     </label>
                 </div>
 
                 <div class="field-grid">
                     <label class="field">
-                        <span>Issue type</span>
-                        <select name="issue_type">
-                            <option>Ticket purchase</option>
-                            <option>Card recharge</option>
-                            <option>Line information</option>
-                            <option>Complaint / claim</option>
-                            <option>Promotion / offer</option>
+                        <span>Category</span>
+                        <select name="category" required>
+                            <option value="question" @selected(old('category') === 'question')>Question</option>
+                            <option value="complaint" @selected(old('category') === 'complaint')>Complaint</option>
+                            <option value="claim" @selected(old('category') === 'claim')>Claim</option>
+                            <option value="suggestion" @selected(old('category') === 'suggestion')>Suggestion</option>
                         </select>
+                        @error('category')
+                            <small class="field-error">{{ $message }}</small>
+                        @enderror
                     </label>
 
                     <label class="field">
-                        <span>Reference</span>
-                        <input type="text" name="reference" placeholder="Ticket, card, or request reference">
+                        <span>Subject</span>
+                        <input type="text" name="subject" value="{{ old('subject') }}" placeholder="Ticket, card, line, or account issue" required>
+                        @error('subject')
+                            <small class="field-error">{{ $message }}</small>
+                        @enderror
                     </label>
                 </div>
 
                 <label class="field">
                     <span>Message</span>
-                    <textarea name="message" rows="6" placeholder="Describe your request or complaint clearly..."></textarea>
+                    <textarea name="message" rows="6" placeholder="Describe your request or complaint clearly..." required>{{ old('message') }}</textarea>
+                    @error('message')
+                        <small class="field-error">{{ $message }}</small>
+                    @enderror
                 </label>
 
                 <div class="form-actions">

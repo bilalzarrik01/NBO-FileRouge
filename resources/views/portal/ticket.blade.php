@@ -42,107 +42,150 @@
             </div>
         @endif
 
-        <div class="ticket-pass ticket-pass--boarding">
-            <div class="ticket-pass__header">
-                <div class="ticket-pass__header-brand">
-                    <span class="ticket-pass__brand-logo" aria-hidden="true">
-                        <img src="{{ asset('images/logo/logo.png') }}" alt="">
-                    </span>
-                    <div>
-                        <strong>BOARDING PASS</strong>
-                        <span>Nador Bus Online</span>
+        @if (!$isValidated)
+            <div class="support-layout">
+                <div class="support-panel purchase-summary">
+                    <div class="section-heading section-heading--left">
+                        <p>Payment</p>
+                        <h2>Confirm payment before ticket generation</h2>
+                        <span>The ticket and QR code will appear only after payment confirmation.</span>
                     </div>
-                </div>
-                <div class="ticket-pass__status {{ $isValidated ? 'is-valid' : 'is-pending' }}">
-                    {{ $isValidated ? 'Validated' : 'Pending' }}
-                </div>
-            </div>
 
-            <div class="ticket-pass__layout">
-                <div class="ticket-pass__side-label">
-                    <span>TICKET</span>
-                </div>
-
-                <div class="ticket-pass__content">
-                    <div class="ticket-pass__topline">
-                        <div class="ticket-pass__topline-item">
-                            <span>LINE</span>
-                            <strong>{{ $meta['line_code'] ?? '--' }}</strong>
+                    <div class="ticket-summary">
+                        <div class="ticket-summary__item">
+                            <span>Reference</span>
+                            <strong>{{ $order->reference }}</strong>
                         </div>
-                        <div class="ticket-pass__topline-item">
-                            <span>BOARDING TIME</span>
-                            <strong>07:20</strong>
+                        <div class="ticket-summary__item">
+                            <span>Line</span>
+                            <strong>{{ $lineLabel ?: 'N/A' }}</strong>
                         </div>
-                        <div class="ticket-pass__topline-item">
-                            <span>TYPE</span>
-                            <strong>{{ ucfirst(str_replace('_', ' ', $order->ticket_type)) }}</strong>
+                        <div class="ticket-summary__item">
+                            <span>Trip</span>
+                            <strong>{{ $boarding }} to {{ $destination }}</strong>
                         </div>
-                        <div class="ticket-pass__topline-item">
-                            <span>AMOUNT</span>
+                        <div class="ticket-summary__item ticket-summary__item--price">
+                            <span>Amount to pay</span>
                             <strong>MAD {{ number_format((float) $order->amount, 2) }}</strong>
                         </div>
-                    </div>
-
-                    <div class="ticket-pass__center">
-                        <div class="ticket-pass__route">
-                            <div>
-                                <span>FROM</span>
-                                <strong>{{ $boarding }}</strong>
-                            </div>
-                            <div>
-                                <span>PASSENGER NAME</span>
-                                <strong>{{ $meta['passenger_name'] ?? 'N/A' }}</strong>
-                            </div>
-                            <div>
-                                <span>TO</span>
-                                <strong>{{ $destination }}</strong>
-                            </div>
-                            <div>
-                                <span>DATE</span>
-                                <strong>{{ optional($order->journey_date)->format('d M Y') ?? 'N/A' }}</strong>
-                            </div>
-                        </div>
-
-                        <div class="ticket-pass__icon" aria-hidden="true">
-                            <img src="{{ asset('images/logo/logo.png') }}" alt="">
+                        <div class="ticket-summary__item">
+                            <span>Payment method</span>
+                            <strong>{{ ucfirst(str_replace('_', ' ', $meta['payment_method'] ?? 'card')) }}</strong>
                         </div>
                     </div>
                 </div>
 
-                <div class="ticket-pass__separator" aria-hidden="true"></div>
-
-                <aside class="ticket-pass__aside">
-                    <div class="ticket-pass__aside-block">
-                        <span>REFERENCE</span>
-                        <strong>{{ $order->reference }}</strong>
-                    </div>
-                    <div class="ticket-pass__aside-block">
-                        <span>PAYMENT</span>
-                        <strong>{{ ucfirst(str_replace('_', ' ', $meta['payment_method'] ?? 'card')) }}</strong>
-                    </div>
-                    <div class="ticket-pass__aside-block">
-                        <span>QR</span>
-                        <strong>{{ $ticketCode }}</strong>
-                    </div>
-                    <div class="ticket-pass__aside-block">
-                        <span>STATUS</span>
-                        <strong>{{ $isValidated ? 'Ready to use' : 'Waiting for confirmation' }}</strong>
+                <aside class="support-panel support-panel--accent">
+                    <div class="section-heading section-heading--left">
+                        <p>Next step</p>
+                        <h2>Activate the digital ticket</h2>
+                        <span>After confirmation, the order becomes validated and the QR ticket is generated.</span>
                     </div>
 
-                    <div class="ticket-pass__actions">
-                        @if (!$isValidated)
-                            <form method="POST" action="{{ route('subscriptions.confirm', $order->reference) }}">
-                                @csrf
-                                <button class="button button--primary" type="submit">Confirm payment</button>
-                            </form>
-                        @else
-                            <button class="button button--primary" type="button" onclick="window.print()">Print ticket</button>
-                        @endif
-
+                    <div class="form-actions">
+                        <form method="POST" action="{{ route('subscriptions.confirm', $order->reference) }}">
+                            @csrf
+                            <button class="button button--primary" type="submit">Confirm payment</button>
+                        </form>
                         <a class="button button--ghost" href="{{ route('subscriptions') }}">Back</a>
                     </div>
                 </aside>
             </div>
-        </div>
+        @else
+            <div class="ticket-pass ticket-pass--boarding">
+                <div class="ticket-pass__header">
+                    <div class="ticket-pass__header-brand">
+                        <span class="ticket-pass__brand-logo" aria-hidden="true">
+                            <img src="{{ asset('images/logo/logo.png') }}" alt="">
+                        </span>
+                        <div>
+                            <strong>BOARDING PASS</strong>
+                            <span>Nador Bus Online</span>
+                        </div>
+                    </div>
+                    <div class="ticket-pass__status is-valid">
+                        Validated
+                    </div>
+                </div>
+
+                <div class="ticket-pass__layout">
+                    <div class="ticket-pass__side-label">
+                        <span>TICKET</span>
+                    </div>
+
+                    <div class="ticket-pass__content">
+                        <div class="ticket-pass__topline">
+                            <div class="ticket-pass__topline-item">
+                                <span>LINE</span>
+                                <strong>{{ $meta['line_code'] ?? '--' }}</strong>
+                            </div>
+                            <div class="ticket-pass__topline-item">
+                                <span>BOARDING TIME</span>
+                                <strong>07:20</strong>
+                            </div>
+                            <div class="ticket-pass__topline-item">
+                                <span>TYPE</span>
+                                <strong>{{ ucfirst(str_replace('_', ' ', $order->ticket_type)) }}</strong>
+                            </div>
+                            <div class="ticket-pass__topline-item">
+                                <span>AMOUNT</span>
+                                <strong>MAD {{ number_format((float) $order->amount, 2) }}</strong>
+                            </div>
+                        </div>
+
+                        <div class="ticket-pass__center">
+                            <div class="ticket-pass__route">
+                                <div>
+                                    <span>FROM</span>
+                                    <strong>{{ $boarding }}</strong>
+                                </div>
+                                <div>
+                                    <span>PASSENGER NAME</span>
+                                    <strong>{{ $meta['passenger_name'] ?? 'N/A' }}</strong>
+                                </div>
+                                <div>
+                                    <span>TO</span>
+                                    <strong>{{ $destination }}</strong>
+                                </div>
+                                <div>
+                                    <span>DATE</span>
+                                    <strong>{{ optional($order->journey_date)->format('d M Y') ?? 'N/A' }}</strong>
+                                </div>
+                            </div>
+
+                            <div class="ticket-pass__icon" aria-hidden="true">
+                                <img src="{{ asset('images/logo/logo.png') }}" alt="">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ticket-pass__separator" aria-hidden="true"></div>
+
+                    <aside class="ticket-pass__aside">
+                        <div class="ticket-pass__aside-block">
+                            <span>REFERENCE</span>
+                            <strong>{{ $order->reference }}</strong>
+                        </div>
+                        <div class="ticket-pass__aside-block">
+                            <span>PAYMENT</span>
+                            <strong>{{ ucfirst(str_replace('_', ' ', $meta['payment_method'] ?? 'card')) }}</strong>
+                        </div>
+                        <div class="ticket-pass__aside-block">
+                            <span>QR</span>
+                            <strong>{{ $ticketCode }}</strong>
+                        </div>
+                        <div class="ticket-pass__aside-block">
+                            <span>STATUS</span>
+                            <strong>Ready to use</strong>
+                        </div>
+
+                        <div class="ticket-pass__actions">
+                            <button class="button button--primary" type="button" onclick="window.print()">Print ticket</button>
+                            <a class="button button--ghost" href="{{ route('subscriptions') }}">Back</a>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        @endif
     </section>
 @endsection

@@ -95,9 +95,8 @@ class TicketOrderController extends Controller
 
         $reference = $this->makeReference();
         $amount = $this->calculateAmount($line, $selectedType['value']);
-        $qrToken = Str::upper(Str::random(32));
 
-        $order = DB::transaction(function () use ($validated, $selectedType, $line, $boarding, $destination, $reference, $amount, $qrToken) {
+        $order = DB::transaction(function () use ($validated, $selectedType, $line, $boarding, $destination, $reference, $amount) {
             return TicketOrder::create([
                 'user_id' => auth()->id(),
                 'reference' => $reference,
@@ -105,8 +104,8 @@ class TicketOrderController extends Controller
                 'journey_date' => $validated['journey_date'],
                 'amount' => $amount,
                 'status' => 'pending',
-                'qr_token' => $qrToken,
-                'purchased_at' => now(),
+                'qr_token' => null,
+                'purchased_at' => null,
                 'metadata' => [
                     'passenger_name' => $validated['passenger_name'],
                     'email' => $validated['email'],
@@ -154,7 +153,8 @@ class TicketOrderController extends Controller
         if ($order->status !== 'validated') {
             $order->update([
                 'status' => 'validated',
-                'purchased_at' => $order->purchased_at ?? now(),
+                'qr_token' => $order->qr_token ?? Str::upper(Str::random(32)),
+                'purchased_at' => now(),
             ]);
         }
 

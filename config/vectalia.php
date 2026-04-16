@@ -216,6 +216,8 @@ return [
             'save' => 'Call',
             'title' => '0536335389',
             'text' => 'Reach the Nador office for ticketing, recharge, and support questions.',
+            'image' => 'images/contact/phone-support.jpg',
+            'image_alt' => 'Phone support desk',
             'meta' => [
                 ['label' => 'Type', 'value' => 'Office line'],
                 ['label' => 'Use', 'value' => 'Support calls'],
@@ -229,6 +231,8 @@ return [
             'save' => 'Mail',
             'title' => 'support@nadorbusonline.ma',
             'text' => 'Use this address for requests, claims, and support.',
+            'image' => 'images/contact/email-support.jpg',
+            'image_alt' => 'Email support desk',
             'meta' => [
                 ['label' => 'Type', 'value' => 'Official email'],
                 ['label' => 'Use', 'value' => 'Requests'],
@@ -242,6 +246,8 @@ return [
             'save' => 'Map',
             'title' => 'RN16, Bloc 12',
             'text' => 'Grand Nador office address on Route Assahili, Nador.',
+            'image' => 'images/contact/office-location.jpg',
+            'image_alt' => 'Office location and service access',
             'meta' => [
                 ['label' => 'Area', 'value' => 'SECTEUR NADOR'],
                 ['label' => 'Road', 'value' => 'RN16'],
@@ -255,6 +261,8 @@ return [
             'save' => 'FAQ',
             'title' => 'Portal guidance',
             'text' => 'Check the FAQ section for the most common questions before visiting.',
+            'image' => 'images/contact/help-desk.jpg',
+            'image_alt' => 'Help desk for frequent questions',
             'meta' => [
                 ['label' => 'Topic', 'value' => 'Common doubts'],
                 ['label' => 'Use', 'value' => 'Quick help'],
