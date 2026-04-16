@@ -1,6 +1,29 @@
 import './bootstrap';
+import Alpine from 'alpinejs';
+
+window.Alpine = Alpine;
+Alpine.start();
 
 document.addEventListener('DOMContentLoaded', () => {
+    const horizontalTracks = document.querySelectorAll('[data-horizontal-scroll]');
+
+    horizontalTracks.forEach((track) => {
+        track.addEventListener(
+            'wheel',
+            (event) => {
+                const canScroll = track.scrollWidth > track.clientWidth;
+
+                if (!canScroll || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) {
+                    return;
+                }
+
+                event.preventDefault();
+                track.scrollLeft += event.deltaY;
+            },
+            { passive: false },
+        );
+    });
+
     const form = document.querySelector('[data-ticket-purchase]');
 
     if (!form) {
