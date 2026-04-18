@@ -11,6 +11,7 @@
         $destination = $meta['destination_stop_name'] ?? 'N/A';
         $lineLabel = trim(($meta['line_code'] ?? '') . ' ' . ($meta['line_name'] ?? ''));
         $ticketCode = strtoupper(substr($order->qr_token ?? $order->reference, 0, 8));
+        $payment = $order->payment;
     @endphp
 
     <section class="section ticket-page">
@@ -42,6 +43,27 @@
             </div>
         @endif
 
+        @if (session('payment_success'))
+            <div class="ticket-alert">
+                <strong>Payment completed.</strong>
+                <p>Your digital ticket is now ready for use.</p>
+            </div>
+        @endif
+
+        @if (session('payment_cancelled'))
+            <div class="ticket-alert">
+                <strong>Payment cancelled.</strong>
+                <p>The ticket was not activated. You can retry the Stripe payment below.</p>
+            </div>
+        @endif
+
+        @if (session('payment_error'))
+            <div class="ticket-alert">
+                <strong>Payment could not start.</strong>
+                <p>{{ session('payment_error') }}</p>
+            </div>
+        @endif
+
         @if (!$isValidated)
             <div class="support-layout">
                 <div class="support-panel purchase-summary">
@@ -70,7 +92,11 @@
                         </div>
                         <div class="ticket-summary__item">
                             <span>Payment method</span>
-                            <strong>{{ ucfirst(str_replace('_', ' ', $meta['payment_method'] ?? 'card')) }}</strong>
+                            <strong>Stripe card</strong>
+                        </div>
+                        <div class="ticket-summary__item">
+                            <span>Payment status</span>
+                            <strong>{{ ucfirst($payment->status ?? 'pending') }}</strong>
                         </div>
                     </div>
                 </div>
@@ -83,12 +109,13 @@
                     </div>
 
                     <div class="form-actions">
-                        <form method="POST" action="{{ route('subscriptions.confirm', $order->reference) }}">
+                        <form method="POST" action="{{ $payment ? route('payments.checkout', $payment) : route('subscriptions.confirm', $order->reference) }}">
                             @csrf
-                            <button class="button button--primary" type="submit">Confirm payment</button>
+                            <button class="button button--primary" type="submit">Pay with Stripe</button>
                         </form>
                         <a class="button button--ghost" href="{{ route('subscriptions') }}">Back</a>
                     </div>
+                    <p class="mini-notes__line">Test mode card: 4242 4242 4242 4242, any future date, any CVC.</p>
                 </aside>
             </div>
         @else

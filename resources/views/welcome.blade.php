@@ -58,6 +58,7 @@
                     <div class="entry__top-auth">
                         @auth
                             <a class="entry__pill entry__pill--ghost" href="{{ route('services') }}">Services</a>
+                            <a class="entry__pill entry__pill--ghost" href="{{ route('profile.edit') }}">Profile</a>
                             <form method="POST" action="{{ route('logout') }}">
                                 @csrf
                                 <button class="entry__pill" type="submit">Log out</button>
@@ -177,7 +178,7 @@
             <div class="sea-wave" aria-hidden="true"></div>
 
             <section class="sea-overview">
-                <div class="sea-overview__media">
+                <div class="sea-overview__media reveal reveal--left">
                     <article class="sea-photo sea-photo--a">
                         <img src="{{ asset('images/gallery/bus-front.jpg') }}" alt="Bus fleet">
                     </article>
@@ -193,7 +194,7 @@
                     </div>
                 </div>
 
-                <div class="sea-overview__copy">
+                <div class="sea-overview__copy reveal reveal--right">
                     <p class="sea-eyebrow">Main service info</p>
                     <h2>Plan and reserve your route in one smooth flow.</h2>
                     <span>
@@ -209,7 +210,7 @@
                 </div>
             </section>
 
-            <section class="sea-strip">
+            <section class="sea-strip reveal reveal--left">
                 <article>
                     <strong>Urban mobility</strong>
                     <span>Fast access to city lines and transfer points.</span>
@@ -229,27 +230,27 @@
             </section>
 
             <section class="sea-cards">
-                <header class="sea-cards__header">
+                <header class="sea-cards__header reveal reveal--right">
                     <p class="sea-eyebrow">Select a service</p>
                     <h3>Choose the transport option that fits your trip.</h3>
                     <a href="{{ route('services') }}">View all</a>
                 </header>
                 <div class="sea-cards__grid">
-                    <article class="sea-service-card">
+                    <article class="sea-service-card reveal reveal--left">
                         <img src="{{ asset('images/services/ticket-machine.jpg') }}" alt="Ticket purchase">
                         <div>
                             <strong>Buy tickets</strong>
                             <span>Pick a line, select stops, and get your digital pass.</span>
                         </div>
                     </article>
-                    <article class="sea-service-card">
+                    <article class="sea-service-card reveal reveal--right">
                         <img src="{{ asset('images/services/verification-qr.jpg') }}" alt="QR validation">
                         <div>
                             <strong>Validate QR</strong>
                             <span>Quick control-ready ticket view from your account.</span>
                         </div>
                     </article>
-                    <article class="sea-service-card">
+                    <article class="sea-service-card reveal reveal--left">
                         <img src="{{ asset('images/services/contact-support.jpg') }}" alt="Customer support">
                         <div>
                             <strong>Support center</strong>
@@ -259,25 +260,46 @@
                 </div>
             </section>
 
-            <section class="site-gallery">
-                <header class="site-gallery__header">
-                    <p class="sea-eyebrow">Image collection</p>
-                    <h3>Browse Nador Bus Online visuals in one horizontal reel.</h3>
-                </header>
-                <div class="site-gallery__track" data-horizontal-scroll>
-                    @foreach ($galleryImages as $image)
-                        <article class="site-gallery__item">
-                            <img src="{{ $image['src'] }}" alt="{{ $image['title'] }}">
-                            <div class="site-gallery__overlay">
-                                <strong>{{ $image['title'] }}</strong>
-                                <span>{{ $image['tag'] }}</span>
-                            </div>
-                        </article>
-                    @endforeach
+            <section class="landing-story">
+                <div class="landing-story__image reveal reveal--left">
+                    <img src="{{ asset('images/gallery/bus-interior.jpg') }}" alt="Nador Bus Online passenger experience">
+                    <div class="landing-story__label">
+                        <strong>150+</strong>
+                        <span>fleet rollout target</span>
+                    </div>
+                </div>
+
+                <div class="landing-story__content reveal reveal--right">
+                    <p class="sea-eyebrow">Nador Bus Online</p>
+                    <h3>What is Nador Bus Online?</h3>
+                    <span>
+                        A digital transport portal built for Grand Nador riders. Users can check
+                        lines, buy tickets, recharge transport cards, and send support requests
+                        from one secure account.
+                    </span>
+                    <div class="landing-story__actions">
+                        <a href="{{ route('services') }}">Explore services</a>
+                        <a href="{{ route('contact') }}">Contact support</a>
+                    </div>
+                </div>
+
+                <div class="landing-story__benefits reveal reveal--left">
+                    <article>
+                        <strong>Online tickets</strong>
+                        <span>Choose a line, select stops, and confirm payment before travel.</span>
+                    </article>
+                    <article>
+                        <strong>Card recharge</strong>
+                        <span>Top up a transport card and keep a digital recharge receipt.</span>
+                    </article>
+                    <article>
+                        <strong>Support follow-up</strong>
+                        <span>Send complaints or questions and keep a clear request reference.</span>
+                    </article>
                 </div>
             </section>
 
-            <footer class="glass-footer glass-footer--light">
+            <footer class="glass-footer glass-footer--light reveal reveal--right">
                 <div>
                     <strong>Contact</strong>
                     <span>{{ $portal['contact']['address'] }}</span>

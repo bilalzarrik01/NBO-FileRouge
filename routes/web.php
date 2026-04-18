@@ -1,12 +1,15 @@
 <?php
 
 use App\Http\Controllers\CardRechargeController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\TicketOrderController;
 use App\Http\Controllers\SupportRequestController;
 use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
+
+Route::post('/stripe/webhook', [PaymentController::class, 'webhook'])->name('stripe.webhook');
 
 Route::middleware('auth')->group(function () {
     Route::view('/services', 'portal.services', ['portal' => config('vectalia')])->name('services');
@@ -21,6 +24,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    Route::match(['get', 'post'], '/payments/{payment}/checkout', [PaymentController::class, 'checkout'])->name('payments.checkout');
+    Route::get('/payments/success', [PaymentController::class, 'success'])->name('payments.success');
+    Route::get('/payments/{payment}/cancel', [PaymentController::class, 'cancel'])->name('payments.cancel');
+    Route::get('/payments/{payment}/virtual', [PaymentController::class, 'virtual'])->name('payments.virtual');
+    Route::post('/payments/{payment}/virtual', [PaymentController::class, 'virtualComplete'])->name('payments.virtual.complete');
 
     Route::controller(TicketOrderController::class)->group(function () {
         Route::get('/subscriptions', 'create')->name('subscriptions');

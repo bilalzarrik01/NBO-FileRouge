@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\CardRecharge;
+use App\Models\Payment;
 use App\Models\SupportRequest;
 use App\Models\TicketOrder;
 use App\Models\TransportCard;
@@ -60,7 +61,7 @@ class PortalPagesTest extends TestCase
         $this->assertTrue(SupportRequest::query()->where('reference', 'like', 'SUP-%')->exists());
     }
 
-    public function test_authenticated_user_can_recharge_transport_card(): void
+    public function test_authenticated_user_can_start_transport_card_recharge_payment(): void
     {
         $user = User::factory()->create();
 
@@ -71,18 +72,18 @@ class PortalPagesTest extends TestCase
                 'holder_name' => $user->name,
                 'amount' => '50',
                 'payment_method' => 'card',
-            ])
-            ->assertSessionHas('recharge_created');
+            ]);
 
         $recharge = CardRecharge::query()->firstOrFail();
+        $payment = Payment::query()->firstOrFail();
 
-        $response->assertRedirect(route('appointments.show', $recharge->reference));
+        $response->assertRedirect(route('payments.checkout', $payment));
 
         $this->assertDatabaseHas('transport_cards', [
             'user_id' => $user->id,
             'card_number' => 'NBO-2026-0001',
             'holder_name' => $user->name,
-            'balance' => 50,
+            'balance' => 0,
         ]);
 
         $this->assertDatabaseHas('card_recharges', [
@@ -91,23 +92,35 @@ class PortalPagesTest extends TestCase
             'balance_before' => 0,
             'balance_after' => 50,
             'payment_method' => 'card',
-            'status' => 'completed',
+            'status' => 'pending',
+        ]);
+
+        $this->assertDatabaseHas('payments', [
+            'user_id' => $user->id,
+            'payable_type' => CardRecharge::class,
+            'payable_id' => $recharge->id,
+            'provider' => 'stripe',
+            'amount' => 50,
+            'currency' => 'mad',
+            'status' => 'pending',
         ]);
 
         $this->assertTrue(CardRecharge::query()->where('reference', 'like', 'RCH-%')->exists());
-        $this->assertSame('50.00', TransportCard::where('card_number', 'NBO-2026-0001')->value('balance'));
+        $this->assertSame('0.00', TransportCard::where('card_number', 'NBO-2026-0001')->value('balance'));
 
         $this
             ->actingAs($user)
             ->get(route('appointments.show', $recharge->reference))
             ->assertOk()
-            ->assertSee('RECHARGE TICKET')
+            ->assertSee('Complete payment to recharge the card')
             ->assertSee('NBO-2026-0001')
             ->assertSee('MAD 50.00');
     }
 
     public function test_ticket_is_generated_only_after_payment_confirmation(): void
     {
+        config(['services.stripe.secret' => null]);
+
         $user = User::factory()->create();
 
         $order = TicketOrder::create([
@@ -139,13 +152,57 @@ class PortalPagesTest extends TestCase
         $this
             ->actingAs($user)
             ->post(route('subscriptions.confirm', $order->reference))
-            ->assertRedirect(route('subscriptions.show', $order->reference));
+            ->assertRedirect(route('payments.checkout', Payment::query()->firstOrFail()));
 
         $order->refresh();
+
+        $this->assertSame('pending', $order->status);
+        $this->assertNull($order->qr_token);
+        $this->assertNull($order->purchased_at);
+
+        $this->assertDatabaseHas('payments', [
+            'user_id' => $user->id,
+            'payable_type' => TicketOrder::class,
+            'payable_id' => $order->id,
+            'provider' => 'stripe',
+            'amount' => 5,
+            'currency' => 'mad',
+            'status' => 'pending',
+        ]);
+
+        $payment = Payment::query()->firstOrFail();
+
+        $this
+            ->actingAs($user)
+            ->get(route('payments.checkout', $payment))
+            ->assertRedirect(route('payments.virtual', $payment));
+
+        $this
+            ->actingAs($user)
+            ->get(route('payments.virtual', $payment))
+            ->assertOk()
+            ->assertSee('Virtual checkout')
+            ->assertSee('4242 4242 4242 4242');
+
+        $this
+            ->actingAs($user)
+            ->post(route('payments.virtual.complete', $payment), [
+                'result' => 'success',
+                'card_number' => '4242 4242 4242 4242',
+                'expiry' => '12/34',
+                'cvc' => '123',
+            ])
+            ->assertRedirect(route('subscriptions.show', $order->reference))
+            ->assertSessionHas('payment_success');
+
+        $order->refresh();
+        $payment->refresh();
 
         $this->assertSame('validated', $order->status);
         $this->assertNotNull($order->qr_token);
         $this->assertNotNull($order->purchased_at);
+        $this->assertSame('paid', $payment->status);
+        $this->assertSame('virtual', $payment->provider);
 
         $this
             ->actingAs($user)

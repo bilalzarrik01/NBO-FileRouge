@@ -105,9 +105,7 @@
                     <label class="field">
                         <span>Payment method</span>
                         <select name="payment_method" required>
-                            <option value="card" @selected(old('payment_method') === 'card')>Bank card</option>
-                            <option value="mobile_money" @selected(old('payment_method') === 'mobile_money')>Mobile money</option>
-                            <option value="cash" @selected(old('payment_method') === 'cash')>Cash at office</option>
+                            <option value="card" @selected(old('payment_method') === 'card')>Stripe card</option>
                         </select>
                         @error('payment_method')
                             <small class="field-error">{{ $message }}</small>

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\TicketOrder;
 use App\Models\TransportLine;
+use App\Services\StripeCheckoutService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -52,7 +53,7 @@ class TicketOrderController extends Controller
         ]);
     }
 
-    public function store(Request $request): RedirectResponse
+    public function store(Request $request, StripeCheckoutService $stripe): RedirectResponse
     {
         $validated = $request->validate([
             'passenger_name' => ['required', 'string', 'max:120'],
@@ -62,7 +63,7 @@ class TicketOrderController extends Controller
             'destination_stop_id' => ['required', 'integer', 'exists:transport_stops,id'],
             'ticket_type' => ['required', 'in:single,day_pass,student'],
             'journey_date' => ['required', 'date', 'after_or_equal:today'],
-            'payment_method' => ['required', 'in:card,mobile_money,cash'],
+            'payment_method' => ['required', 'in:card'],
         ]);
 
         $ticketTypes = collect($this->ticketTypes());
@@ -125,20 +126,23 @@ class TicketOrderController extends Controller
             ]);
         });
 
-        return redirect()
-            ->route('subscriptions.show', $order->reference)
-            ->with('ticket_created', [
-                'reference' => $order->reference,
-                'amount' => number_format((float) $order->amount, 2),
-                'line' => $line->name,
-                'boarding' => $boarding->stop->name,
-                'destination' => $destination->stop->name,
-            ]);
+        $payment = $stripe->createPayment(
+            $order,
+            "Bus ticket {$order->reference}",
+            "{$line->code} {$line->name}: {$boarding->stop->name} to {$destination->stop->name}",
+            $validated['email'],
+        );
+
+        return redirect()->route('payments.checkout', $payment);
     }
 
     public function show(string $reference): View
     {
-        $order = TicketOrder::query()->where('reference', $reference)->firstOrFail();
+        $order = TicketOrder::query()
+            ->with('payment')
+            ->where('reference', $reference)
+            ->where('user_id', auth()->id())
+            ->firstOrFail();
 
         return view('portal.ticket', [
             'portal' => config('vectalia'),
@@ -146,21 +150,28 @@ class TicketOrderController extends Controller
         ]);
     }
 
-    public function confirm(string $reference): RedirectResponse
+    public function confirm(string $reference, StripeCheckoutService $stripe): RedirectResponse
     {
-        $order = TicketOrder::query()->where('reference', $reference)->firstOrFail();
+        $order = TicketOrder::query()
+            ->with('payment')
+            ->where('reference', $reference)
+            ->where('user_id', auth()->id())
+            ->firstOrFail();
 
-        if ($order->status !== 'validated') {
-            $order->update([
-                'status' => 'validated',
-                'qr_token' => $order->qr_token ?? Str::upper(Str::random(32)),
-                'purchased_at' => now(),
-            ]);
+        if ($order->status === 'validated') {
+            return redirect()
+                ->route('subscriptions.show', $order->reference)
+                ->with('ticket_confirmed', true);
         }
 
-        return redirect()
-            ->route('subscriptions.show', $order->reference)
-            ->with('ticket_confirmed', true);
+        $payment = $order->payment ?: $stripe->createPayment(
+            $order,
+            "Bus ticket {$order->reference}",
+            'Digital ticket payment',
+            $order->metadata['email'] ?? auth()->user()->email,
+        );
+
+        return redirect()->route('payments.checkout', $payment);
     }
 
     private function ticketTypes(): array

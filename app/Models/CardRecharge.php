@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphOne;
 
 class CardRecharge extends Model
 {
@@ -42,5 +43,10 @@ class CardRecharge extends Model
     public function card(): BelongsTo
     {
         return $this->belongsTo(TransportCard::class, 'transport_card_id');
+    }
+
+    public function payment(): MorphOne
+    {
+        return $this->morphOne(Payment::class, 'payable')->latestOfMany();
     }
 }

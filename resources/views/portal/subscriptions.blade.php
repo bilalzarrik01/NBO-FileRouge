@@ -173,9 +173,7 @@
                         <label class="field">
                             <span>Payment method</span>
                             <select name="payment_method" data-payment-method-select>
-                                <option value="card" @selected($selectedPaymentMethod === 'card')>Card</option>
-                                <option value="mobile_money" @selected($selectedPaymentMethod === 'mobile_money')>Mobile money</option>
-                                <option value="cash" @selected($selectedPaymentMethod === 'cash')>Cash at office</option>
+                                <option value="card" @selected($selectedPaymentMethod === 'card')>Stripe card</option>
                             </select>
                             @error('payment_method')<small class="field-error">{{ $message }}</small>@enderror
                         </label>
@@ -215,7 +213,7 @@
                     <div class="ticket-summary__item">
                         <span>Payment</span>
                         <strong data-summary-payment>
-                            {{ $selectedPaymentMethod === 'mobile_money' ? 'Mobile money' : ($selectedPaymentMethod === 'cash' ? 'Cash at office' : 'Card') }}
+                            Stripe card
                         </strong>
                     </div>
                 </div>
