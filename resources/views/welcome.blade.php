@@ -16,6 +16,14 @@
     $requestedTab = in_array($requestedTab, ['login', 'register'], true) ? $requestedTab : null;
     $initialTab = old('name') || old('password_confirmation') ? 'register' : ($requestedTab ?? 'login');
     $panelOpen = $errors->any() || session('status') || $requestedTab !== null;
+    $authUser = auth()->user();
+    $userParts = collect(preg_split('/\s+/', trim($authUser?->name ?? '')))
+        ->filter();
+    $userFirstName = $userParts->first() ?? ($authUser?->name ?? 'Guest');
+    $userInitials = $userParts
+        ->map(fn ($part) => mb_strtoupper(mb_substr($part, 0, 1)))
+        ->take(2)
+        ->implode('');
     $portal = config('vectalia');
     $galleryImages = collect(glob(public_path('images/*/*.{jpg,jpeg,png,webp,avif}'), GLOB_BRACE))
         ->map(function ($filePath) {
@@ -57,15 +65,28 @@
 
                     <div class="entry__top-auth">
                         @auth
-                            <a class="entry__pill entry__pill--ghost" href="{{ route('services') }}">Services</a>
-                            <a class="entry__pill entry__pill--ghost" href="{{ route('profile.edit') }}">Profile</a>
-                            <form method="POST" action="{{ route('logout') }}">
-                                @csrf
-                                <button class="entry__pill" type="submit">Log out</button>
-                            </form>
+                            <div class="entry__userbar">
+                                <a class="entry__userchip" href="{{ route('profile.edit') }}">
+                                    <span class="entry__userchip-avatar">{{ $userInitials ?: 'NB' }}</span>
+                                    <span class="entry__userchip-copy">
+                                        <strong>{{ $userFirstName }}</strong>
+                                        <small>{{ auth()->user()->isAdmin() ? 'Admin access' : 'Account settings' }}</small>
+                                    </span>
+                                </a>
+
+                                <div class="entry__auth-links">
+                                    @if (auth()->user()->isAdmin())
+                                        <a class="entry__pill entry__pill--primary" href="{{ route('admin.dashboard') }}">Dashboard</a>
+                                    @endif
+                                    <form method="POST" action="{{ route('logout') }}">
+                                        @csrf
+                                        <button class="entry__pill entry__pill--ghost entry__pill--logout" type="submit">Log out</button>
+                                    </form>
+                                </div>
+                            </div>
                         @else
                             <button class="entry__pill entry__pill--ghost" type="button" @click="open = true; tab = 'login'">Login</button>
-                            <button class="entry__pill" type="button" @click="open = true; tab = 'register'">Sign up</button>
+                            <button class="entry__pill entry__pill--primary" type="button" @click="open = true; tab = 'register'">Sign up</button>
                         @endauth
                     </div>
                 </header>

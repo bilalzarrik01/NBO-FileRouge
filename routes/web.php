@@ -1,5 +1,7 @@
 <?php
 
+use App\Http\Controllers\AdminLineController;
+use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\CardRechargeController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
@@ -12,6 +14,13 @@ Route::view('/', 'welcome')->name('home');
 Route::post('/stripe/webhook', [PaymentController::class, 'webhook'])->name('stripe.webhook');
 
 Route::middleware('auth')->group(function () {
+    Route::get('/admin/dashboard', AdminDashboardController::class)
+        ->middleware('admin')
+        ->name('admin.dashboard');
+    Route::post('/admin/lines', [AdminLineController::class, 'store'])
+        ->middleware('admin')
+        ->name('admin.lines.store');
+
     Route::view('/services', 'portal.services', ['portal' => config('vectalia')])->name('services');
     Route::view('/appointments', 'portal.appointments', ['portal' => config('vectalia')])->name('appointments');
     Route::post('/appointments', [CardRechargeController::class, 'store'])->name('appointments.store');

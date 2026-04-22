@@ -42,6 +42,9 @@
                         <span class="header-phone__dot" aria-hidden="true"></span>
                         <span>{{ $portal['contact']['phone_display'] }}</span>
                     </a>
+                    @if (auth()->user()?->isAdmin())
+                        <a class="button button--ghost" href="{{ route('admin.dashboard') }}">Admin</a>
+                    @endif
                     <a class="button button--ghost" href="{{ route('profile.edit') }}">Profile</a>
                     <a class="button button--ghost" href="{{ route('faq') }}">FAQ</a>
                     <a class="button button--primary" href="{{ route('appointments') }}">Recharge</a>
