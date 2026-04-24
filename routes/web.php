@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminLineController;
+use App\Http\Controllers\AdminSupportRequestController;
 use App\Http\Controllers\AdminDashboardController;
 use App\Http\Controllers\CardRechargeController;
 use App\Http\Controllers\PaymentController;
@@ -20,6 +21,12 @@ Route::middleware('auth')->group(function () {
     Route::post('/admin/lines', [AdminLineController::class, 'store'])
         ->middleware('admin')
         ->name('admin.lines.store');
+    Route::get('/admin/support-requests', [AdminSupportRequestController::class, 'index'])
+        ->middleware('admin')
+        ->name('admin.support-requests.index');
+    Route::patch('/admin/support-requests/{supportRequest}', [AdminSupportRequestController::class, 'update'])
+        ->middleware('admin')
+        ->name('admin.support-requests.update');
 
     Route::view('/services', 'portal.services', ['portal' => config('vectalia')])->name('services');
     Route::view('/appointments', 'portal.appointments', ['portal' => config('vectalia')])->name('appointments');

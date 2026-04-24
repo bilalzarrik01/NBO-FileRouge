@@ -3,7 +3,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#dbd8df">
+    <meta name="theme-color" content="#cfcfcf">
     <meta name="description" content="@yield('description', 'Admin dashboard for Nador Bus Online operations.')">
     <title>@yield('title', 'Admin Dashboard - '.config('vectalia.brand.name'))</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
@@ -16,181 +16,130 @@
         ->take(2)
         ->implode('');
 
-    $topNavigation = [
-        ['label' => 'Dashboard', 'route' => 'admin.dashboard', 'pattern' => 'admin.dashboard'],
-        ['label' => 'Lines', 'route' => 'services', 'pattern' => 'services'],
-        ['label' => 'Tickets', 'route' => 'subscriptions', 'pattern' => 'subscriptions*'],
-        ['label' => 'Recharge', 'route' => 'appointments', 'pattern' => 'appointments*'],
-        ['label' => 'Support', 'route' => 'contact', 'pattern' => 'contact*'],
+    $navigation = [
+        ['label' => 'Dashboard', 'route' => 'admin.dashboard', 'pattern' => 'admin.dashboard', 'icon' => 'dashboard'],
+        ['label' => 'Bus Lines', 'route' => 'services', 'pattern' => 'services', 'icon' => 'mentors'],
+        ['label' => 'Passengers', 'route' => 'subscriptions', 'pattern' => 'subscriptions*', 'icon' => 'students'],
+        ['label' => 'Reports', 'route' => 'appointments', 'pattern' => 'appointments*', 'icon' => 'analytics', 'chevron' => true],
+        ['label' => 'Tickets', 'route' => 'faq', 'pattern' => 'faq', 'icon' => 'courses', 'chevron' => true],
+        ['label' => 'Support', 'route' => 'admin.support-requests.index', 'pattern' => 'admin.support-requests*', 'icon' => 'forum'],
     ];
 
-    $railNavigation = [
-        ['label' => 'Dashboard', 'route' => 'admin.dashboard', 'pattern' => 'admin.dashboard', 'icon' => 'dashboard'],
-        ['label' => 'Lines', 'route' => 'services', 'pattern' => 'services', 'icon' => 'lines'],
-        ['label' => 'Tickets', 'route' => 'subscriptions', 'pattern' => 'subscriptions*', 'icon' => 'tickets'],
-        ['label' => 'Recharge', 'route' => 'appointments', 'pattern' => 'appointments*', 'icon' => 'wallet'],
-        ['label' => 'Support', 'route' => 'contact', 'pattern' => 'contact*', 'icon' => 'support'],
+    $utilityNavigation = [
+        ['label' => 'Settings', 'route' => 'profile.edit', 'icon' => 'settings'],
+        ['label' => 'Help Center', 'route' => 'faq', 'icon' => 'help'],
     ];
 
     $iconMap = [
         'dashboard' => <<<'SVG'
-<svg viewBox="0 0 24 24" aria-hidden="true">
-    <rect x="4" y="4" width="7" height="7" rx="2"></rect>
-    <rect x="13" y="4" width="7" height="7" rx="2"></rect>
-    <rect x="4" y="13" width="7" height="7" rx="2"></rect>
-    <rect x="13" y="13" width="7" height="7" rx="2"></rect>
-</svg>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 11.5 12 5l7 6.5V19a1 1 0 0 1-1 1h-4v-5h-4v5H6a1 1 0 0 1-1-1v-7.5Z"></path></svg>
 SVG,
-        'lines' => <<<'SVG'
-<svg viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M6 18V9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v9"></path>
-    <path d="M8 18h8"></path>
-    <path d="M9 7V5"></path>
-    <path d="M15 7V5"></path>
-    <circle cx="8.5" cy="18" r="1.5"></circle>
-    <circle cx="15.5" cy="18" r="1.5"></circle>
-</svg>
+        'mentors' => <<<'SVG'
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z"></path><path d="M2.8 19a5.2 5.2 0 0 1 10.4 0"></path><path d="M16 9h4"></path><path d="M16 13h4"></path><path d="M16 17h3"></path></svg>
 SVG,
-        'tickets' => <<<'SVG'
-<svg viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M5 8.5A2.5 2.5 0 0 0 7.5 6H18a1 1 0 0 1 1 1v3a2 2 0 0 0 0 4v3a1 1 0 0 1-1 1H7.5A2.5 2.5 0 0 0 5 15.5V8.5Z"></path>
-    <path d="M11 8v8"></path>
-    <path d="M14 8v2"></path>
-    <path d="M14 14v2"></path>
-</svg>
+        'students' => <<<'SVG'
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 8.5 9-4 9 4-9 4-9-4Z"></path><path d="M7 11v4.5c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5V11"></path></svg>
 SVG,
-        'wallet' => <<<'SVG'
-<svg viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M4 8a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v1"></path>
-    <path d="M4 9h15a1 1 0 0 1 1 1v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V9Z"></path>
-    <circle cx="16" cy="13" r="1.5"></circle>
-</svg>
+        'analytics' => <<<'SVG'
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V9"></path><path d="M10 19V5"></path><path d="M15 19v-7"></path><path d="M20 19V8"></path></svg>
 SVG,
-        'support' => <<<'SVG'
-<svg viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M6 17.5A3.5 3.5 0 0 1 2.5 14V8A3.5 3.5 0 0 1 6 4.5h12A3.5 3.5 0 0 1 21.5 8v6a3.5 3.5 0 0 1-3.5 3.5H11l-4.5 3v-3Z"></path>
-    <path d="M8 10h8"></path>
-    <path d="M8 13h5"></path>
-</svg>
+        'courses' => <<<'SVG'
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2-2h14v14H6a2 2 0 0 1-2-2V7Z"></path><path d="M8 5v14"></path><path d="M11 9h6"></path></svg>
 SVG,
-        'search' => <<<'SVG'
-<svg viewBox="0 0 24 24" aria-hidden="true">
-    <circle cx="11" cy="11" r="6"></circle>
-    <path d="M20 20l-4.2-4.2"></path>
-</svg>
+        'forum' => <<<'SVG'
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16.5H6A3.5 3.5 0 0 1 2.5 13V8A3.5 3.5 0 0 1 6 4.5h9A3.5 3.5 0 0 1 18.5 8v5a3.5 3.5 0 0 1-3.5 3.5h-3.5L7 20v-3.5Z"></path><path d="M8 9h5"></path><path d="M8 12h7"></path></svg>
 SVG,
-        'bell' => <<<'SVG'
-<svg viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M7 10a5 5 0 1 1 10 0v2.8l1.4 2.6A1 1 0 0 1 17.5 17h-11a1 1 0 0 1-.9-1.6L7 12.8V10Z"></path>
-    <path d="M10 19a2 2 0 0 0 4 0"></path>
-</svg>
+        'settings' => <<<'SVG'
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"></path><path d="M19 13.5v-3l-2-.4a7.2 7.2 0 0 0-.8-1.9l1.1-1.7-2.1-2.1-1.7 1.1c-.6-.3-1.2-.6-1.9-.8L11.2 3h-3l-.4 2c-.7.2-1.3.4-1.9.8L4.2 4.7 2.1 6.8l1.1 1.7c-.3.6-.6 1.2-.8 1.9l-2 .4v3l2 .4c.2.7.4 1.3.8 1.9l-1.1 1.7 2.1 2.1 1.7-1.1c.6.3 1.2.6 1.9.8l.4 2h3l.4-2c.7-.2 1.3-.4 1.9-.8l1.7 1.1 2.1-2.1-1.1-1.7c.3-.6.6-1.2.8-1.9l2-.4Z"></path></svg>
 SVG,
-        'profile' => <<<'SVG'
-<svg viewBox="0 0 24 24" aria-hidden="true">
-    <circle cx="12" cy="8.5" r="3.5"></circle>
-    <path d="M5 19a7 7 0 0 1 14 0"></path>
-</svg>
+        'help' => <<<'SVG'
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 18v-6a7 7 0 0 1 14 0v6"></path><path d="M5 14h3v6H7a2 2 0 0 1-2-2v-4Z"></path><path d="M16 14h3v4a2 2 0 0 1-2 2h-1v-6Z"></path></svg>
 SVG,
         'logout' => <<<'SVG'
-<svg viewBox="0 0 24 24" aria-hidden="true">
-    <path d="M10 17l5-5-5-5"></path>
-    <path d="M15 12H4"></path>
-    <path d="M13 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"></path>
-</svg>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5"></path><path d="M15 12H4"></path><path d="M13 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"></path></svg>
+SVG,
+        'search' => <<<'SVG'
+<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="M20 20l-4.2-4.2"></path></svg>
+SVG,
+        'bell' => <<<'SVG'
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10a5 5 0 1 1 10 0v3l1.2 2.2A1 1 0 0 1 17.3 17H6.7a1 1 0 0 1-.9-1.8L7 13v-3Z"></path><path d="M10 19a2 2 0 0 0 4 0"></path></svg>
+SVG,
+        'chevron' => <<<'SVG'
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 10 4 4 4-4"></path></svg>
 SVG,
     ];
 @endphp
 <body class="admin-page">
     <div class="admin-shell">
-        <div class="admin-board">
-            <header class="admin-topbar">
-                <a class="admin-brand" href="{{ route('admin.dashboard') }}" aria-label="{{ config('vectalia.brand.name') }} admin dashboard">
-                    <span class="admin-brand__mark" aria-hidden="true">
-                        <img class="admin-brand__logo" src="{{ asset('images/logo/logo.png') }}" alt="">
-                    </span>
-                    <span class="admin-brand__copy">
-                        <strong>{{ config('vectalia.brand.name') }}</strong>
-                        <small>Admin control room</small>
-                    </span>
-                </a>
+        <aside class="admin-sidebar" aria-label="Admin navigation">
+            <div>
+                <a class="admin-brand" href="{{ route('admin.dashboard') }}">NBO</a>
 
-                <nav class="admin-topnav" aria-label="Admin navigation">
-                    @foreach ($topNavigation as $item)
+                <nav class="admin-menu">
+                    @foreach ($navigation as $item)
                         <a
+                            class="admin-menu__link {{ request()->routeIs($item['pattern']) ? 'is-active' : '' }}"
                             href="{{ route($item['route']) }}"
-                            class="{{ request()->routeIs($item['pattern']) ? 'is-active' : '' }}"
                             @if (request()->routeIs($item['pattern'])) aria-current="page" @endif
                         >
-                            {{ $item['label'] }}
+                            <span class="admin-menu__icon">{!! $iconMap[$item['icon']] !!}</span>
+                            <span>{{ $item['label'] }}</span>
+                            @if (! empty($item['chevron']))
+                                <span class="admin-menu__chevron">{!! $iconMap['chevron'] !!}</span>
+                            @endif
                         </a>
                     @endforeach
                 </nav>
+            </div>
 
-                <div class="admin-topbar__actions">
-                    <a class="admin-icon-button" href="{{ route('services') }}" aria-label="Open lines view">
-                        {!! $iconMap['search'] !!}
-                    </a>
-                    <a class="admin-icon-button" href="{{ route('contact') }}" aria-label="Open support center">
-                        {!! $iconMap['bell'] !!}
-                    </a>
-                    <a class="admin-userchip" href="{{ route('profile.edit') }}">
-                        <span class="admin-userchip__avatar">{{ $initials ?: 'AD' }}</span>
-                        <span class="admin-userchip__meta">
-                            <strong>{{ $adminName }}</strong>
-                            <small>Admin access</small>
-                        </span>
-                    </a>
+            <div class="admin-sidebar__lower">
+                <article class="admin-upgrade">
+                    <h2>NBO Control</h2>
+                    <p>Manage routes, payments, tickets, and rider support</p>
+                    <a href="{{ route('services') }}">Open</a>
+                </article>
+
+                <nav class="admin-menu admin-menu--utility">
+                    @foreach ($utilityNavigation as $item)
+                        <a class="admin-menu__link" href="{{ route($item['route']) }}">
+                            <span class="admin-menu__icon">{!! $iconMap[$item['icon']] !!}</span>
+                            <span>{{ $item['label'] }}</span>
+                        </a>
+                    @endforeach
+
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
-                        <button class="admin-icon-button" type="submit" aria-label="Log out">
-                            {!! $iconMap['logout'] !!}
+                        <button class="admin-menu__link admin-menu__button" type="submit">
+                            <span class="admin-menu__icon">{!! $iconMap['logout'] !!}</span>
+                            <span>Log out</span>
                         </button>
                     </form>
+                </nav>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <header class="admin-topbar">
+                <h1>@yield('admin_heading', 'Dashboard')</h1>
+
+                <div class="admin-topbar__actions">
+                    <label class="admin-search">
+                        {!! $iconMap['search'] !!}
+                        <input type="search" placeholder="Search..." aria-label="Search dashboard">
+                    </label>
+
+                    <a class="admin-icon-button" href="{{ route('admin.support-requests.index') }}" aria-label="Support requests">
+                        {!! $iconMap['bell'] !!}
+                    </a>
+
+                    <a class="admin-avatar" href="{{ route('profile.edit') }}" aria-label="{{ $adminName }}">
+                        <span>{{ $initials ?: 'AD' }}</span>
+                    </a>
                 </div>
             </header>
 
-            <div class="admin-workspace">
-                <aside class="admin-rail" aria-label="Admin quick actions">
-                    <div class="admin-rail__group">
-                        @foreach ($railNavigation as $item)
-                            <a
-                                class="admin-rail__link {{ request()->routeIs($item['pattern']) ? 'is-active' : '' }}"
-                                href="{{ route($item['route']) }}"
-                                aria-label="{{ $item['label'] }}"
-                                @if (request()->routeIs($item['pattern'])) aria-current="page" @endif
-                            >
-                                {!! $iconMap[$item['icon']] !!}
-                            </a>
-                        @endforeach
-                    </div>
-
-                    <div class="admin-rail__group">
-                        <a class="admin-rail__link" href="{{ route('profile.edit') }}" aria-label="Profile">
-                            {!! $iconMap['profile'] !!}
-                        </a>
-                        <form method="POST" action="{{ route('logout') }}">
-                            @csrf
-                            <button class="admin-rail__link" type="submit" aria-label="Log out">
-                                {!! $iconMap['logout'] !!}
-                            </button>
-                        </form>
-                    </div>
-                </aside>
-
-                <main class="admin-main">
-                    @yield('content')
-                </main>
-            </div>
-        </div>
-
-        <footer class="admin-footer">
-            <span>Admin monitoring surface for tickets, recharge, support, and network operations.</span>
-            <div class="admin-footer__links">
-                <a href="{{ route('home') }}">Public home</a>
-                <a href="{{ route('faq') }}">FAQ</a>
-                <a href="{{ route('profile.edit') }}">Profile</a>
-            </div>
-        </footer>
+            @yield('content')
+        </main>
     </div>
 </body>
 </html>
